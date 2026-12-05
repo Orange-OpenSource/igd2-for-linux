@@ -1494,7 +1494,7 @@ int GetGenericPortMappingEntry(UpnpActionRequest *ca_event)
                 temp->m_InternalClient,
                 temp->m_PortMappingEnabled,
                 temp->m_PortMappingDescription,
-                (temp->m_IsStatic == 1)?0:(temp->expirationTime-time(NULL)));
+                (temp->m_IsStatic == 1)?0:(long int)(temp->expirationTime-time(NULL)));
             action_succeeded = 1;
         }
         else if (!temp) // nothing in that index
@@ -1593,7 +1593,7 @@ int GetSpecificPortMappingEntry(UpnpActionRequest *ca_event)
                 temp->m_InternalClient,
                 temp->m_PortMappingEnabled,
                 temp->m_PortMappingDescription,
-                (temp->m_IsStatic == 1)?0:(temp->expirationTime-time(NULL)));
+                (temp->m_IsStatic == 1)?0:(long int)(temp->expirationTime-time(NULL)));
             action_succeeded = 1;
         }
         else if (!temp)
@@ -2007,7 +2007,7 @@ int GetListOfPortmappings(UpnpActionRequest *ca_event)
                 chars_wrote = snprintf(&result_str[result_place], RESULT_LEN_LONG-result_place, xml_portmapEntry,
                                        pm->m_RemoteHost, pm->m_ExternalPort, pm->m_PortMappingProtocol,
                                        pm->m_InternalPort, pm->m_InternalClient, pm->m_PortMappingEnabled,
-                                       pm->m_PortMappingDescription, (pm->m_IsStatic == 1)?0:(pm->expirationTime-time(NULL)));
+                                       pm->m_PortMappingDescription, (pm->m_IsStatic == 1)?0:(long int)(pm->expirationTime-time(NULL)));
 
                 // if buffer runs out of space, return error
                 if (chars_wrote > RESULT_LEN_LONG-result_place)
