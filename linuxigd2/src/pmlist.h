@@ -28,6 +28,7 @@
 #ifndef _PMLIST_H_
 #define _PMLIST_H_
 #include <arpa/inet.h>
+#include <time.h>
 
 #define DEST_LEN 100
 
@@ -53,7 +54,7 @@ struct portMap
     char m_PortMappingDescription[50];
 
     int expirationEventId;
-    long int expirationTime;
+    time_t expirationTime;
 
     struct portMap* next;
     struct portMap* prev;
